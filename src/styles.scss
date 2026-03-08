@@ -1,0 +1,56 @@
+:root {
+    --navbar-height: 70px;
+    --background-color: #e4e3e0;
+    // --background-color: #fffbf5;
+
+}
+
+html {
+    overflow: visible;
+}
+
+body {
+    // position: relative;
+    
+    background-color: var(--background-color);
+
+    overflow-x: hidden;
+    overflow-y: hidden;
+
+    width: auto;
+    height: auto;
+}
+
+// Remove default padding and margin
+* {
+    padding: 0;
+    margin: 0;
+}
+
+// Set default font
+button {
+    all: unset;
+}
+
+* {
+    font-family: "Poppins", sans-serif;
+    font-weight: 200;
+    font-style: normal;
+    color: #242424;
+}
+
+// Set default link style
+a {
+    text-decoration: none;
+    color: lighten(black, 60);
+
+    transition: color 100ms linear;
+
+    &.active {
+        color: black;
+    }
+
+    &:hover {
+        color: lighten(black, 40);
+    }
+}

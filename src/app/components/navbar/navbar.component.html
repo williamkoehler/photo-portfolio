@@ -1,0 +1,30 @@
+<div class="navbar">
+  <div class="center links">
+    <a class="me" [routerLink]="['/about']" routerLinkActive="active">
+      William Köhler
+    </a>
+  </div>
+
+  <div class="left buttons">
+    <button (click)="showLeft = !showLeft">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        fill="currentColor"
+        class="bi bi-list"
+        viewBox="0 0 16 16"
+      >
+        <path
+          fill-rule="evenodd"
+          d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"
+        />
+      </svg>
+    </button>
+  </div>
+  <div class="left shadow" [class.show]="showLeft" (click)="showLeft = false"></div>
+  <div class="left links" [class.show]="showLeft">
+    <a [routerLink]="['/gallery']" routerLinkActive="active">Gallery</a>
+    <a [routerLink]="['/about']" routerLinkActive="active">About</a>
+  </div>
+</div>

@@ -1,0 +1,112 @@
+$borderWidth: 2rem;
+
+.gallery {
+    position: absolute;
+    top: var(--navbar-height);
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    padding: 4rem;
+
+    overflow-y: scroll;
+    overflow-x: hidden;
+
+    .content {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8rem;
+
+        @media screen and (max-width: 1500px) {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        @media screen and (max-width: 1100px) {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        @media screen and (max-width: 800px) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @media screen and (max-width: 600px) {
+            grid-template-columns: repeat(1, 1fr);
+        }
+
+        .photo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        img {
+            pointer-events: none;
+            user-select: none;
+
+            width: 100%;
+
+            opacity: 0;
+
+            box-sizing: border-box;
+            border: $borderWidth solid white;
+        }
+
+        img[visible] {
+            animation: appear 400ms ease-out forwards;
+        }
+
+        @keyframes appear {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            10% {
+                opacity: 0.9;
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .placeholder {
+            aspect-ratio: 1;
+        }
+    }
+}
+
+.preview {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    z-index: 999;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: #00000092;
+
+    opacity: 100%;
+
+    transition: ease-in-out 200ms opacity;
+
+    &.hidden {
+        opacity: 0;
+    
+        pointer-events: none;
+        user-select: none;
+    }
+
+    img {
+        max-width: calc(92% - 2 * $borderWidth);
+        max-height: calc(92% - 2 * $borderWidth);
+
+        border: $borderWidth solid white;
+    }
+}

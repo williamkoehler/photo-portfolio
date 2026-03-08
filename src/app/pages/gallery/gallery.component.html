@@ -1,0 +1,21 @@
+<div #gallery class="gallery">
+  <a class="link" [routerLink]="['./full']"> &gt; See Full Gallery &lt; </a>
+  <div class="preview">
+    @if (ready) {
+      @for (photo of photos; track photo; let index = $index) {
+        <div>
+          <img
+            [src]="photo"
+            alt="image"
+            loading="eager"
+            [style.animationDelay]="index * 200 + 'ms'"
+          />
+        </div>
+      }
+    }
+  </div>
+</div>
+
+@if (!ready) {
+  <div class="loading">Loading</div>
+}

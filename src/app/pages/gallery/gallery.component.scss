@@ -1,0 +1,132 @@
+$borderWidth: 2rem;
+
+.gallery {
+    position: absolute;
+    top: var(--navbar-height);
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    overflow-x: scroll;
+    overflow-y: hidden;
+
+    .preview {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 4rem;
+
+        padding: 0 calc(min(4rem, 10vw));
+
+        min-width: auto;
+        height: calc(50vh);
+
+        div {
+            width: 80vw;
+            max-width: min(80vw, 40vh);
+
+            img {
+                pointer-events: none;
+                user-select: none;
+
+                width: 100%;
+
+                box-sizing: border-box;
+                border: $borderWidth solid white;
+
+                opacity: 0;
+
+                animation: appear 500ms ease-out forwards;
+            }
+        }
+
+        // img[visible] {
+        // }
+
+        @keyframes appear {
+            0% {
+                opacity: 0;
+                transform: translateY(50%);
+            }
+
+            90% {
+                transform: translateY(0);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    }
+
+    .link {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 32px;
+
+        height: 32px;
+
+        text-align: center;
+        color: black;
+    }
+}
+
+.loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    opacity: 0;
+    font-size: 24px;
+
+    animation: delayed-appear 800ms ease-out forwards;
+    animation-delay: 800ms;
+
+    @keyframes delayed-appear {
+        0% {
+            opacity: 0;
+        }
+
+        100% {
+            opacity: 1;
+        }
+    }
+
+    &:after {
+        display: inline-block;
+        content: '...';
+        margin-left: 5px;
+        min-width: 20px;
+
+        animation: dots 1500ms linear infinite;
+
+        @keyframes dots {
+            0% {
+                content: '';
+            }
+
+            25% {
+                content: '.';
+            }
+
+            50% {
+                content: '..';
+            }
+
+            75% {
+                content: '...';
+            }
+
+            100% {
+                content: '';
+            }
+        }
+    }
+}

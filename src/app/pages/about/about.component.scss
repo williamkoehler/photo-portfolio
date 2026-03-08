@@ -1,0 +1,83 @@
+.about {
+    position: absolute;
+    top: var(--navbar-height);
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow-y: scroll;
+    overflow-x: hidden;
+
+    @media screen and (min-width: 800px) {
+        justify-content: center;
+        align-items: center;
+
+        .content {
+            display: flex;
+            flex-direction: row;
+            align-items: stretch;
+            gap: 32px;
+
+            height: 50%;
+            aspect-ratio: 1.5;
+
+            padding: 64px;
+
+            img {
+                height: 100%;
+            }
+
+            .info {
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 16px;
+
+                flex: 1;
+
+                .text {
+                    flex: 1;
+                }
+            }
+        }
+    }
+
+    @media screen and (max-width: 800px) {
+        justify-content: flex-start;
+        align-items: center;
+
+        .content {
+            display: flex;
+            flex-direction: row;
+            align-items: stretch;
+            flex-direction: column;
+            gap: 32px;
+
+            width: 70%;
+
+            padding: 16px 0 32px 0;
+
+            img {
+                max-width: 300px;
+                width: 100%;
+                height: unset;
+            }
+
+            .info {
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 16px;
+
+                flex: 1;
+
+                .text {
+                    flex: 1;
+                }
+            }
+        }
+    }
+}

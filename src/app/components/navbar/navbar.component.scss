@@ -1,0 +1,101 @@
+@use 'sass:color';
+
+.navbar {
+    position: relative;
+
+    height: var(--navbar-height);
+
+    z-index: 999;
+
+    >div {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 24px;
+    }
+
+    .left {
+        left: 32px;
+        justify-content: flex-start;
+    }
+
+    .center {
+        justify-content: center;
+    }
+
+    .right {
+        right: 32px;
+        justify-content: flex-end;
+    }
+
+    .buttons {
+        display: none;
+    }
+
+    .shadow {
+        display: none;
+        opacity: 0;
+    }
+
+    .me {
+        color: black;
+        font-style: italic;
+    }
+
+    @media screen and (max-width: 500px) {
+        .left {
+            &.links {
+                &:not(.show) {
+                    left: calc(-128px - 64px);
+                }
+
+                position: absolute;
+                top: 0;
+                left: 0;
+
+                width: 128px;
+                height: 100vh;
+
+                flex-direction: column;
+                align-items: flex-start;
+
+                padding: 32px;
+
+                background-color: var(--background-color);
+
+                transition: left 500ms ease-in-out;
+            }
+
+            &.buttons {
+                display: flex;
+            }
+
+            &.shadow {
+                &.show {
+                    display: block;
+                    opacity: 1;
+                }
+
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100vw;
+                height: 100vh;
+
+                background-color: #00000092;
+
+                transition: opacity 100ms ease-in-out;
+            }
+        }
+    }
+}
+
+a {
+    -webkit-tap-highlight-color: transparent;
+}

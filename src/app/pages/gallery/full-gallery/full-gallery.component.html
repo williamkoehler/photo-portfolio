@@ -1,0 +1,17 @@
+<div #gallery class="gallery">
+  <div class="content">
+    @for (photo of photos; track photo; let index = $index) {
+    <div class="photo" (click)="preview = photo; showPreview = true">
+      <img
+        #photo
+        [src]="photo"
+        alt="image"
+        (load)="makeAppear(index)"
+      />
+    </div>
+    }
+  </div>
+</div>
+<div class="preview" [class.hidden]="!showPreview" (click)="showPreview = false">
+  <img [src]="preview" alt="preview" (click)="$event.stopPropagation()" />
+</div>
